@@ -1,0 +1,37 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Start Supabase with migrations and demo data
+        run: npm run db:start
+      - name: Check that the generated types match the schema
+        run: npm run db:types && git diff --exit-code src/lib/database.types.ts
+      - run: npm run test:db
+      - name: Point the app at the local database
+        run: |
+          npx supabase status -o json > "$RUNNER_TEMP/supabase.json"
+          jq -r '"VITE_SUPABASE_URL=\(.API_URL)\nVITE_SUPABASE_PUBLISHABLE_KEY=\(.PUBLISHABLE_KEY)"' "$RUNNER_TEMP/supabase.json" > .env.local
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results
