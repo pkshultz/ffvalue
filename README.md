@@ -69,7 +69,7 @@ Open http://localhost:5173 and choose **Open the demo account**. The demo member
 
 ## Deployment
 
-The site is static files on Cloudflare Workers ([`wrangler.jsonc`](wrangler.jsonc)), talking to a hosted Supabase project. Cloudflare builds with `npm run build`, deploys with `npx wrangler deploy`, and needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build variables. Database changes are applied with `npx supabase db push`, which leaves out the demo data.
+The site is static files on Cloudflare Workers ([`wrangler.jsonc`](wrangler.jsonc)), talking to a hosted Supabase project. Cloudflare builds with `npm run build`, deploys with `npx wrangler deploy`, and needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build variables. Database changes are applied with `npx supabase db push --remote`, which leaves out the demo data.
 
 ## Data and limits
 
