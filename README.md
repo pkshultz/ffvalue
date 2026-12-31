@@ -67,6 +67,10 @@ Open http://localhost:5173 and choose **Open the demo account**. The demo member
 | `npm run db:reset` | Rebuild the local database from migrations and demo data |
 | `npm run db:types` | Regenerate TypeScript types after a schema change |
 
+## Deployment
+
+The site is static files on Cloudflare Workers ([`wrangler.jsonc`](wrangler.jsonc)), talking to a hosted Supabase project. Cloudflare builds with `npm run build`, deploys with `npx wrangler deploy`, and needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build variables. Database changes are applied with `npx supabase db push`, which leaves out the demo data.
+
 ## Data and limits
 
 Program and card rules were checked on December 30, 2026. They change often, so confirm them with the airline or card issuer before making a decision.
