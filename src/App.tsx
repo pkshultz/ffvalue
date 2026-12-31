@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { AppProvider, useApp, useSession } from './lib/app'
 import { supabase } from './lib/supabase'
 import { Loading, Problem } from './components/ui'
@@ -10,8 +10,14 @@ import Compare from './pages/Compare'
 import Community from './pages/Community'
 import Member from './pages/Member'
 import Profile from './pages/Profile'
+import Privacy from './pages/Privacy'
 
 export default function App() {
+  // The privacy page is readable by everyone, signed in or not.
+  return <Routes><Route path="/privacy" element={<Privacy />} /><Route path="*" element={<Main />} /></Routes>
+}
+
+function Main() {
   const { session, recovering, doneRecovering } = useSession()
   return <>
     {session === undefined ? <main><Loading /></main>
@@ -44,6 +50,7 @@ function SignedIn() {
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <footer><Link to="/privacy">Privacy</Link></footer>
     </main>
   </>
 }

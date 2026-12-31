@@ -5,6 +5,7 @@ import { useApp } from '../lib/app'
 import { friendly } from '../lib/useLoad'
 import { cpp, usd } from '../lib/format'
 import { Code, Field, Problem } from '../components/ui'
+import { DeleteAccount } from '../components/DeleteAccount'
 
 export default function Profile() {
   const { me, programs, tiers, cards, reloadMe } = useApp()
@@ -77,5 +78,6 @@ export default function Profile() {
       <p><button className="primary">Save profile</button> {saved && <span role="status">Saved</span>}</p>
     </form></section>
     {me.valuations.length > 0 && <p className="muted">You’re using your own value for {me.valuations.map(v => `${programs.find(p => p.id === v.program_id)!.name} (${cpp(v.cents_per_point)})`).join(', ')}.</p>}
+    <DeleteAccount />
   </>
 }

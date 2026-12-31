@@ -16,6 +16,7 @@ Built with Supabase (Postgres, Auth, Row Level Security), React and TypeScript.
 - **Value** it all: points earned × value per point + benefits used − card fees.
 - **Compare** the same activity in Delta, United, American, Alaska, Southwest and JetBlue, using an equivalent status and card in each.
 - **Rank** members by percent back or net dollars. Sharing is opt-in, and only totals are ever shown.
+- **Leave** at any time: deleting an account removes every row that belonged to it.
 
 ## Design
 
@@ -37,8 +38,8 @@ There is no separate backend. The browser talks to Supabase, and Postgres decide
 
 ## Tests
 
-- **Database (pgTAP):** 31 checks. Valuations are compared with sums worked out by hand, and privacy rules are tested by signing in as one user and trying to read another's data.
-- **Browser (Playwright):** the full journey from sign-up to sharing, plus every page at desktop and phone sizes.
+- **Database (pgTAP):** 37 checks. Valuations are compared with sums worked out by hand, and privacy rules are tested by signing in as one user and trying to read another's data.
+- **Browser (Playwright):** the full journey from sign-up to deleting the account, plus every page at desktop and phone sizes.
 
 GitHub Actions runs the lint, the build and both sets of tests on every push.
 

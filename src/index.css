@@ -100,6 +100,10 @@ tbody th { font-weight: 600; } .scroll tbody tr:last-child > * { border-bottom: 
 .signin { padding: clamp(1.5rem, 5vw, 4.5rem); display: grid; gap: 1.1rem; align-content: center; max-width: 560px; width: 100%; } .signin h2 { font-size: 1.5rem; margin: 0; } .swap { display: flex; gap: 1.5rem; } .demo { border-top: 1px solid var(--line); padding-top: 1.1rem; display: grid; gap: .6rem; justify-items: start; }
 
 
+footer { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9rem; }
+.danger { background: var(--bad); border-color: var(--bad); color: #fff; } .danger:hover { background: #8f1d17; }
+.document { max-width: 720px; } .document .prose ul { margin-bottom: 0; }
+
 @media (max-width: 760px) {
   .welcome, .result { grid-template-columns: minmax(0, 1fr); }
   .bar { flex-wrap: wrap; gap: 0 1rem; padding-top: .6rem; justify-content: space-between; } .bar nav { order: 3; flex-basis: 100%; gap: 0; justify-content: space-between; margin-inline: -.35rem; } .bar nav a { padding: .7rem .35rem calc(.7rem - 4px); font-size: .9rem; }

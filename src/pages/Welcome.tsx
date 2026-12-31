@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { isLocal, supabase } from '../lib/supabase'
 import { friendly, must, useLoad } from '../lib/useLoad'
 import { cpp } from '../lib/format'
@@ -55,6 +56,7 @@ export default function Welcome() {
           {notice && <p className="notice" role="status">{notice}</p>}
           <button className="primary" disabled={busy}>{{ signin: 'Sign in', signup: 'Create account', forgot: 'Send reset link' }[mode]}</button>
         </form>
+        {mode === 'signup' && <p className="hint">Your activity is private unless you choose to share your totals. <Link to="/privacy">How we handle your data</Link></p>}
         <p className="swap">
           {mode !== 'signin' && <button type="button" className="link" onClick={() => swap('signin')}>Sign in instead</button>}
           {mode !== 'signup' && <button type="button" className="link" onClick={() => swap('signup')}>Create an account</button>}

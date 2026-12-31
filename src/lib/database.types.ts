@@ -418,6 +418,9 @@ isOneToOne: false
               "benefits_value": number,"card_fees": number,"card_names": (string)[],"card_points": number,"cents_per_point": number,"flight_points": number,"net_value": number,"points_value": number,"program_id": string,"qualifying": number,"tier_name": string
             }[]
                            },
+"delete_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "my_value":
 { Args: { "p_period"?: string }; Returns: {
               "benefits_value": number,"card_fees": number,"card_points": number,"card_spend": number,"cents_per_point": number,"flight_points": number,"flight_spend": number,"net_value": number,"points_value": number,"program_id": string,"tier_name": string

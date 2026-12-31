@@ -1,7 +1,7 @@
 -- Run with: npm run test:db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(37);
 
 insert into auth.users (instance_id,id,aud,role,email) values
 ('00000000-0000-0000-0000-000000000000','aaaaaaaa-0000-0000-0000-000000000001','authenticated','authenticated','a@t.test'),
@@ -74,8 +74,24 @@ select set_config('request.jwt.claims','{"sub":"bbbbbbbb-0000-0000-0000-00000000
 select is((select count(*)::int from public.community_members() where program_id='DL' and total_spend=1600),1,'opting in adds A to the board');
 select is((select count(*)::int from public.flights),0,'opting in still does not expose A''s flights');
 
+-- A deletes their account; B keeps theirs
+insert into public.flights (program_id,occurred_on,origin,destination,fare_class,amount) values ('UA',current_date,'SFO','ORD','main',300);
+select set_config('request.jwt.claims','{"sub":"aaaaaaaa-0000-0000-0000-000000000001","role":"authenticated"}',true);
+insert into public.redemptions (program_id,occurred_on,description,points_used,cash_price) values ('DL',current_date,'Test',1000,20);
+select lives_ok('select public.delete_account()','a member with cards and activity can delete their account');
+select throws_ok($$insert into public.memberships (program_id) values ('UA')$$,'23503',null,'a leftover session cannot write after deletion');
+reset role;
+select is((select count(*)::int from auth.users where id='aaaaaaaa-0000-0000-0000-000000000001'),0,'the sign-in is gone');
+select is((select count(*)::int from (
+  select id as u from public.profiles union all select user_id from public.memberships union all select user_id from public.user_cards
+  union all select user_id from public.user_valuations union all select user_id from public.flights union all select user_id from public.card_spend
+  union all select user_id from public.redemptions union all select user_id from public.benefit_uses) x
+  where u='aaaaaaaa-0000-0000-0000-000000000001'),0,'every row they owned is gone');
+select is((select count(*)::int from public.flights where user_id='bbbbbbbb-0000-0000-0000-000000000002'),1,'other members keep their data');
+
 -- Signed-out visitors
 set local role anon;
+select throws_ok('select public.delete_account()','42501',null,'signed-out visitors cannot call delete_account');
 select throws_ok('select * from public.flights','42501',null,'signed-out visitors cannot read flights');
 select throws_ok('select * from public.community_members()','42501',null,'signed-out visitors cannot call the community function');
 select * from finish();
